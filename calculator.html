@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    *{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg,#0f172a,#1e293b,#334155);
+}
+
+.box{
+    width: 420px;
+    padding: 20px;
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 12px;
+
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 25px;
+
+    box-shadow:
+    0 8px 32px rgba(0,0,0,0.3),
+    inset 0 1px 1px rgba(255,255,255,0.1);
+}
+
+#screen{
+    grid-column: 1/5;
+    height: 90px;
+
+    display: flex;
+    justify-content: flex-end;
+    align-items: flex-end;
+
+    padding: 15px;
+    font-size: 2.2rem;
+    color: white;
+
+    background: rgba(0,0,0,0.3);
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.sbox{
+    height: 70px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: white;
+
+    cursor: pointer;
+    border-radius: 15px;
+
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.1);
+
+    transition: all 0.2s ease;
+}
+
+.sbox:hover{
+    transform: translateY(-3px);
+    background: rgba(255,255,255,0.15);
+}
+
+.sbox:active{
+    transform: scale(0.95);
+}
+
+.sbox:nth-child(5),
+.sbox:nth-child(9),
+.sbox:nth-child(13),
+.sbox:nth-child(17){
+    background: #ff9500;
+    color: white;
+}
+
+.sbox:nth-child(16){
+    background: #22c55e;
+    color: white;
+}
+</style>
+<body>
+
+
+    <div class="box">
+        <div class="sbox" id="screen"></div>
+        <div class="sbox" onclick="cal('7')">7</div>
+        <div class="sbox" onclick="cal('8')">8</div>
+        <div class="sbox" onclick="cal('9')">9</div>
+        <div class="sbox" onclick="cal('*')">*</div>
+        <div class="sbox" onclick="cal('4')">4</div>
+        <div class="sbox" onclick="cal('5')">5</div>
+        <div class="sbox" onclick="cal('6')">6</div>
+        <div class="sbox" onclick="cal('/')">/</div>
+        <div class="sbox" onclick="cal('1')">1</div>
+        <div class="sbox" onclick="cal('2')">2</div>
+        <div class="sbox" onclick="cal('3')">3</div>
+        <div class="sbox" onclick="cal('+')">+</div>
+        <div class="sbox" onclick="cal('.')">.</div>
+        <div class="sbox" onclick="cal('0')">0</div>
+        <div class="sbox" onclick="cal('=')">=</div>
+        <div class="sbox" onclick="cal('-')">-</div>
+
+    </div>
+</body>
+<script>
+    let screentxt=document.getElementById("screen").innerText;
+
+    function screenUpdate(txt){
+        screentxt+=txt
+        console.log(screentxt);
+        document.getElementById("screen").innerText=screentxt;
+    }
+    function cal(btn){
+        switch(btn){
+            case '1':
+                screenUpdate('1')
+            break;
+            case '2':
+                screenUpdate('2')
+            break;
+            case '3':
+                screenUpdate('3')
+            break;
+            case '4':
+                screenUpdate('4')
+            break;
+            case '5':
+                screenUpdate('5')
+            break;
+            case '6':
+                screenUpdate('6')
+            break;
+            case '7':
+                screenUpdate('7')
+            break;
+            case '8':
+                screenUpdate('8')
+            break;
+            case '9':
+                screenUpdate('9')
+            break;
+            case '0':
+                screenUpdate('0')
+            break;
+            case '.':
+                screenUpdate('.')
+            break;
+            case '+':
+                screenUpdate('+')
+            break;
+            case '-':
+                screenUpdate('-')
+            break;
+            case '*':
+                screenUpdate('*')
+            break;
+            case '/':
+                screenUpdate('/')
+            break;
+            case '=':
+                //screenUpdate('=')
+                let temp=document.getElementById("screen").innerText;
+                temp=eval(temp)
+                console.log(temp);
+                document.getElementById("screen").innerText=temp
+            break;
+        }
+        
+    }
+</script>
+</html>
